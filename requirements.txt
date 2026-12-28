@@ -3,4 +3,3 @@ pandas
 google-generativeai
 cirpy
 rdkit
-Chem
