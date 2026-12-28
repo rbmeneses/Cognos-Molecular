@@ -1,4 +1,5 @@
 import streamlit as st
+import streamlit.components.v1 as components
 import cirpy
 import rdkit.Chem as Chem
 from rdkit.Chem import Draw, AllChem
@@ -159,6 +160,37 @@ class ChemicalResolver:
         return mol, smiles, suggested_name
 
 # --- Interface Gráfica ---
+
+def simulacao_3d(smiles):
+    """Animacao 3D: conformacao RDKit + visualizador girando (py3Dmol via CDN, sem dependencia nova)."""
+    try:
+        mol3d = Chem.MolFromSmiles(smiles)
+        if mol3d is None:
+            st.warning("SMILES nao sanitizado: simulacao 3D indisponivel para esta estrutura criativa.")
+            return
+        mol3d = Chem.AddHs(mol3d)
+        if AllChem.EmbedMolecule(mol3d, AllChem.ETKDGv3()) != 0:
+            st.warning("Nao foi possivel gerar a conformacao 3D desta molecula.")
+            return
+        try:
+            AllChem.MMFFOptimizeMolecule(mol3d, maxIters=500)
+        except Exception:
+            AllChem.UFFOptimizeMolecule(mol3d, maxIters=500)
+        molblock = Chem.MolToMolBlock(mol3d)
+        html = f"""
+        <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+        <div id="viewer" style="width:100%;height:520px;position:relative;"></div>
+        <script>
+          let v = $3Dmol.createViewer("viewer", {{backgroundColor:"white"}});
+          v.addModel(`{molblock}`, "mol");
+          v.setStyle({{}}, {{stick:{{radius:0.18}}, sphere:{{scale:0.28}}}});
+          v.zoomTo(); v.render(); v.spin("y", 1);
+        </script>"""
+        components.html(html, height=540)
+        st.caption("Simulacao visual: conformacao otimizada (MMFF/UFF) girando. Nao e teste de eficacia nem toxicidade.")
+    except Exception as e:
+        st.warning(f"Simulacao 3D indisponivel: {e}")
+
 def main():
     st.title("🧪 Cognos Molecular AI - Database Edition")
     
@@ -242,6 +274,10 @@ def main():
                 buf = io.BytesIO()
                 img.save(buf, format="PNG")
                 st.download_button("📥 Download PNG", buf.getvalue(), f"{final_name}.png", "image/png", use_container_width=True)
+
+        tab_3d, = st.tabs(["🧬 Simulação 3D"])
+        with tab_3d:
+            simulacao_3d(final_smiles)
 
 if __name__ == "__main__":
 
