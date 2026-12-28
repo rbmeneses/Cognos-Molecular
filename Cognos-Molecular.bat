@@ -1,1 +1,0 @@
-streamlit run Cognos-Molecular.py
