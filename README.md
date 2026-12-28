@@ -5,7 +5,7 @@
 ![Gemini AI](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=google)
 [![RDKit](https://img.shields.io/badge/RDKit-cheminformatics-green.svg)](https://www.rdkit.org/)
 
-[Funcionalidades](#-funcionalidades) • [Instalação](#-instalação) • [Como Usar](#-como-usar) • [Screenshots](#-galeria)
+[Funcionalidades](#-funcionalidades) • [Instalação](#-instalação) • [Como Usar](#-como-usar) • [Capturas](#-capturas)
 
 
 **Cognos Molecular AI** é uma aplicação web avançada desenvolvida para visualização, interpretação e recuperação de estruturas químicas 2D. O sistema combina quimiinformática tradicional com Inteligência Artificial Generativa e um motor de parsing com tolerância a falhas (fallback agressivo) capaz de processar desde nomes comerciais até equações SMILES sintaticamente corrompidas ou estruturas hipotéticas.
@@ -76,8 +76,8 @@ Orquestrador de parsing que decide a rota de resolução com base no tipo de ent
 
 ### 1. Clonar o repositório
 ```bash
-git clone https://github.com/seu-usuario/cognos-molecular-ai.git
-cd cognos-molecular-ai
+git clone https://github.com/rbmeneses/Cognos-Molecular.git
+cd Cognos-Molecular
 ```
 
 ### 2. Criar e ativar um ambiente virtual (Recomendado)
@@ -93,12 +93,12 @@ venv\Scripts\activate
 
 ### 3. Instalar as dependências
 ```bash
-pip install streamlit rdkit cirpy google-generativeai
+pip install -r requirements.txt
 ```
 
 ### 4. Executar a aplicação
 ```bash
-streamlit run app.py
+streamlit run Cognos-Molecular.py
 ```
 
 ---
@@ -140,8 +140,24 @@ Para utilizar a capacidade de interpretação por linguagem natural da IA:
 | **CIRpy** | Consulta à API da NCI/NIH para conversão de nomes em SMILES |
 | **google-generativeai** | SDK para integração com o modelo Google Gemini |
 
+
 ---
 
 ## 📄 Licença
 
-Este projeto é distribuído sob a licença **MIT**. Veja o arquivo `LICENSE` para mais detalhes.
+Este projeto é distribuído sob a licença **MIT**. Veja o arquivo [`LICENSE`](LICENSE) para mais detalhes.
+
+---
+
+## 📸 Capturas
+
+![Captura de tela 1](Screenshot_1.png)
+
+![Captura de tela 2](Screenshot_2.png)
+
+![Captura de tela 3](Screenshot_3.png)
+
+![Captura de tela 4](Screenshot_4.png)
+
+![Captura de tela 5](Screenshot_5.png)
+
