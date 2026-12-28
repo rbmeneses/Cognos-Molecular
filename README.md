@@ -2,7 +2,7 @@
 
 # 🧪 Cognos Molecular AI
 ### Database Edition
-**Faça uma doação** 21980892973
+
 **Explore, Gere e Catalogue Moléculas com o poder da IA Generativa e RDKit.**
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python)
